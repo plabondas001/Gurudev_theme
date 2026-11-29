@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FaStar } from 'react-icons/fa';
-import { Maximize2 } from 'lucide-react';
+import { BadgeCheck, Maximize2 } from 'lucide-react';
 
 const Reviews = ({ product }) => {
     const reviews = product?.reviews || [];
@@ -103,6 +103,11 @@ const Reviews = ({ product }) => {
                                                     <h3 className="truncate text-base font-bold text-gray-900">
                                                         {name}
                                                     </h3>
+                                                    {review.is_verified && (
+                                                        <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+                                                            <BadgeCheck size={13} /> Verified purchase
+                                                        </span>
+                                                    )}
                                                     <p className="text-xs text-gray-400 font-medium">
                                                         {review.created_at ? new Date(review.created_at).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "Verified Buyer"}
                                                     </p>

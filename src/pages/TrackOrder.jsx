@@ -438,6 +438,15 @@ const TrackOrder = () => {
                       );
                     })}
                   </div>
+
+                  {trackingData.statusCode === "delivered" && (
+                    <Link
+                      to={`/reviews/${trackingData.orderId}`}
+                      className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-[#25573c]"
+                    >
+                      Write a review for this order
+                    </Link>
+                  )}
                 </div>
 
                 <div className="bg-white rounded-2xl border border-gray-100 p-5 md:p-7 shadow-sm card-hover fade-in-up delay-2">

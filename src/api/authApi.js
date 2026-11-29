@@ -311,6 +311,14 @@ export async function apiCreateReview(accessToken, formData) {
   return { ok: response.ok, status: response.status, data };
 }
 
+/** GET /reviews/reviewable/{orderId}/ → products of a delivered order and their review state */
+export async function apiGetReviewableItems(accessToken, orderId) {
+  return authFetch(`${BASE_URL}/reviews/reviewable/${encodeURIComponent(orderId)}/`, {
+    method: "GET",
+    headers: bearerHeaders(accessToken),
+  });
+}
+
 /** GET /questions/?product={id} */
 export async function apiGetQuestions(productId) {
   return authFetch(`${BASE_URL}/questions/?product=${productId}`, {

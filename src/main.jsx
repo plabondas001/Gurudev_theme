@@ -26,6 +26,7 @@ import ForgotPassword from "./pages/ForgotPassword.jsx";
 import ResetPassword from "./pages/ResetPassword.jsx";
 import PaymentSuccess from "./pages/PaymentSuccess.jsx";
 import PaymentFailed from "./pages/PaymentFailed.jsx";
+import OrderReview from "./pages/OrderReview.jsx";
 
 const router = createBrowserRouter([
   {
@@ -64,6 +65,10 @@ const router = createBrowserRouter([
       {
         path: "track",
         element: <TrackOrder />,
+      },
+      {
+        path: "reviews/:orderId",
+        element: <OrderReview />,
       },
       {
         path: "cart",
