@@ -280,11 +280,16 @@ export async function apiValidateCoupon(code, subtotal) {
   });
 }
 
-/** POST /orders/{orderId}/initiate-payment/ → { success, payment_url, ... } */
-export async function apiInitiateOrderPayment(orderId, accessToken = null) {
+/**
+ * POST /orders/{orderId}/initiate-payment/ → { success, payment_url, ... }
+ * Customer orders need the owner's token. Guest orders need `tranId`, the transaction id
+ * of the last attempt (SSLCommerz returns it to the fail and cancel pages).
+ */
+export async function apiInitiateOrderPayment(orderId, accessToken = null, tranId = "") {
   return authFetch(`${BASE_URL}/orders/${orderId}/initiate-payment/`, {
     method: "POST",
     headers: bearerHeaders(accessToken),
+    body: JSON.stringify(tranId ? { tran_id: tranId } : {}),
   });
 }
 

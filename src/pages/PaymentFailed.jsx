@@ -22,7 +22,8 @@ const PaymentFailed = ({ cancelled = false }) => {
     setRetrying(true);
     try {
       const token = getAccessToken?.();
-      const res = await apiInitiateOrderPayment(orderId, token);
+      // tran_id lets guests (no account) retry their own order
+      const res = await apiInitiateOrderPayment(orderId, token, tranId);
       if (res.ok && res.data?.payment_url) {
         toast.info("Redirecting to payment gateway...");
         window.location.href = res.data.payment_url;
